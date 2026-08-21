@@ -15,6 +15,14 @@
 - `OpenJDK28-28.0.0.exe` — WiX Burn 引导包（内嵌 MSI）
 - `OpenJDK28-windows-x64.zip` — 免安装 JDK 镜像
 
+## Gitee 镜像
+
+Gitee 单文件上限 100MB，产物在 [Gitee Release v28.0.0](https://gitee.com/takiet/jdk28-windows-build/releases) 以**分卷**（每卷 ≤90MB）发布：
+
+1. 下载全部 `.part01/.part02/.part03` 与 `SHA256SUMS.txt` 到同一目录
+2. 运行合并脚本还原：`powershell -ExecutionPolicy Bypass -File scripts/merge-parts.ps1 <下载目录>`
+3. 脚本会校验 SHA256（与 GitHub Release 中的原始文件一致）
+
 ## 构建方法（Windows）
 
 ### 1. 环境准备
