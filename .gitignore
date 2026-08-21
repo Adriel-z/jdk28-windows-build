@@ -1,0 +1,7 @@
+# 构建产物不入库（通过 GitHub Release 分发）
+*.msi
+*.exe
+*.zip
+*.wixpdb
+*.log
+build/

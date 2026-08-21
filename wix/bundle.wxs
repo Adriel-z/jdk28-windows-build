@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OpenJDK 28 EXE bootstrapper (WiX Burn) wrapping the MSI installer.
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle Name="OpenJDK 28" Version="28.0.0" Manufacturer="OpenJDK Build"
+          UpgradeCode="7C3E9A21-4D58-4F0E-B2A6-1C8D5F9E3B47"
+          DisableModify="yes" DisableRepair="yes">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense" />
+    <WixVariable Id="WixStdbaLicenseRtf" Value="C:\dev\wixproj\license.rtf" />
+    <Chain>
+      <MsiPackage SourceFile="C:\dev\installers\OpenJDK28-28.0.0.msi" DisplayInternalUI="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

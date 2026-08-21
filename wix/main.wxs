@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  OpenJDK 28 Windows MSI installer (JDK-standard layout + PATH integration).
+  Built from the freshly compiled JDK image: C:\dev\jdk28b\images\jdk
+-->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="OpenJDK 28" Language="1033" Version="28.0.0"
+           Manufacturer="OpenJDK Build"
+           UpgradeCode="0cf630c6-06d8-31b0-b530-1dce684a39bb">
+
+    <Package InstallerVersion="500" Compressed="yes"
+             InstallScope="perMachine" InstallPrivileges="elevated"
+             Description="OpenJDK 28 (28-internal, git 87e206b81e)"
+             Manufacturer="OpenJDK Build"
+             Keywords="Java,JDK,OpenJDK,28" />
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- Remove the previous jpackage-built OpenJDK28 MSI (same product family). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of OpenJDK 28 is already installed." />
+
+    <Property Id="WIXUI_INSTALLDIR" Value="INSTALLDIR" />
+
+    <UIRef Id="WixUI_InstallDir" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLDIR" Name="OpenJDK28" />
+      </Directory>
+    </Directory>
+
+    <Feature Id="Complete" Title="OpenJDK 28" Level="1">
+      <ComponentGroupRef Id="JDKFiles" />
+      <!-- Add <INSTALLDIR>\bin to the front of the system PATH. -->
+      <Component Id="OpenJDKPathEnv" Guid="8A1F2D7E-5B34-4C62-9E81-0D2F4A6B8C10" Directory="INSTALLDIR" Win64="yes">
+        <CreateFolder />
+        <Environment Id="OpenJDKPath" Name="Path" Value="[INSTALLDIR]bin"
+                     Permanent="no" Part="first" Action="set" System="yes" />
+      </Component>
+    </Feature>
+  </Product>
+</Wix>
